@@ -26,6 +26,7 @@ This dictionary distinguishes raw fields from curated fields. Raw source names a
 
 ## Curated fields
 
+- `brand_type_raw` preserves the production source value exactly; `brand_type` is the governed `UPPER(TRIM(BRAND))` value used by downstream metrics.
 - retail_discount_value, coupon_discount_value, coupon_match_discount_value: absolute values after sign audit.
 - gross_spend_before_recorded_discounts: descriptive reconstruction only.
 - transaction_hour: parsed TRANS_TIME hour.
