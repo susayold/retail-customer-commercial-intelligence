@@ -22,7 +22,13 @@ REQUIRED_ARTIFACT_FILES = (
     "04_qa_reports/source_profile_summary.csv",
     "04_qa_reports/source_cardinality.csv",
     "04_qa_reports/qa_run_log.csv",
+    "04_qa_reports/qa_source_contract_audit.csv",
+    "04_qa_reports/qa_private_label_category_anomalies.csv",
     "04_qa_reports/qa_quality_gate.json",
+    "04_qa_reports/governed_asset_audit.csv",
+    "04_qa_reports/governed_asset_audit.json",
+    "04_qa_reports/qa_promotion_universe.csv",
+    "04_qa_reports/qa_promotion_universe.json",
     "04_qa_reports/qa_layer_reconciliation.csv",
     "04_qa_reports/qa_brand_domain.csv",
     "04_qa_reports/qa_private_label_reconciliation.csv",
@@ -46,6 +52,7 @@ REQUIRED_DATA_READY_FIELDS = (
     "curated_gate",
     "warehouse_gate",
     "marts_gate",
+    "governed_asset_gate",
     "blocking_issues",
     "semantic_gate",
 )
@@ -59,6 +66,8 @@ REQUIRED_DATA_RUN_MANIFEST_FIELDS = (
     "parquet_files",
     "database_path",
     "qa_outputs",
+    "output_files",
+    "output_hashes",
     "started_at",
     "completed_at",
     "status",
@@ -70,12 +79,17 @@ DEFERRED_NATIVE_POWERBI_UAT_IDS = {
 }
 
 INVENTORY_REQUIRED_COLUMNS = {
+    "source_name",
     "file_name",
     "file_size_bytes",
+    "file_size",
     "row_count",
     "column_count",
     "column_names_hash",
     "content_sha256",
+    "checksum",
+    "expected_schema_version",
+    "ingestion_status",
     "load_status",
 }
 SCHEMA_REQUIRED_COLUMNS = {
@@ -91,6 +105,11 @@ REQUIRED_REPOSITORY_FILES = (
     "docs/12_executive_decisions.md",
     "docs/13_limitations.md",
     "docs/14_powerbi_uat.md",
+    "docs/23_plan_completion_audit.md",
+    "docs/data_lineage.md",
+    "docs/metric_lineage.md",
+    "assets/segmentation_flow.svg",
+    "assets/decision_flow.svg",
     "powerbi/semantic_model.yaml",
     "powerbi/measures.dax",
 )
@@ -499,6 +518,16 @@ def evaluate_release_readiness(artifact_root: Path, repo_root: Path) -> dict[str
     checks.append(
         _csv_contract(
             artifact_root,
+            "04_qa_reports/qa_source_contract_audit.csv",
+            {"source_name", "check_name", "violating_rows", "severity", "status", "rule"},
+            minimum_rows=1,
+            require_nonblank_columns={"source_name", "check_name", "violating_rows", "severity", "status", "rule"},
+            complete_statuses={"pass", "review"},
+        )
+    )
+    checks.append(
+        _csv_contract(
+            artifact_root,
             "04_qa_reports/powerbi_reconciliation.csv",
             {"metric", "sql_value", "powerbi_value", "difference", "tolerance", "status"},
             expected_rows=len(REQUIRED_RECONCILIATION_METRICS),
@@ -512,7 +541,7 @@ def evaluate_release_readiness(artifact_root: Path, repo_root: Path) -> dict[str
         _csv_contract(
             artifact_root,
             "04_qa_reports/statistics/stats_basket_by_segment.csv",
-            {"segment", "n", "mean_basket_value", "ci_low", "ci_high"},
+            {"segment", "n", "mean_basket_value", "ci_low", "ci_high", "effect_size_cohens_d", "limitation"},
             minimum_rows=1,
         )
     )
@@ -520,7 +549,7 @@ def evaluate_release_readiness(artifact_root: Path, repo_root: Path) -> dict[str
         _csv_contract(
             artifact_root,
             "04_qa_reports/statistics/stats_promotion_state.csv",
-            {"promo_state_group", "n", "mean_panel_sales_per_product_store_week", "kruskal_wallis_p_value"},
+            {"promo_state_group", "n", "mean_panel_sales_per_product_store_week", "kruskal_wallis_p_value", "effect_size_eta_squared", "limitation"},
             minimum_rows=1,
         )
     )
@@ -528,7 +557,7 @@ def evaluate_release_readiness(artifact_root: Path, repo_root: Path) -> dict[str
         _csv_contract(
             artifact_root,
             "04_qa_reports/statistics/stats_campaign_redemption.csv",
-            {"campaign_type", "n_recipients", "redeemers", "redemption_rate", "ci_low", "ci_high"},
+            {"campaign_type", "n_recipients", "redeemers", "redemption_rate", "ci_low", "ci_high", "effect_size_cramers_v", "limitation"},
             minimum_rows=1,
         )
     )
@@ -682,7 +711,9 @@ def evaluate_release_readiness(artifact_root: Path, repo_root: Path) -> dict[str
         _check(
             "powerbi_exports",
             not missing_exports,
-            "31 exports present" if not missing_exports else f"missing {len(missing_exports)} export(s)",
+            f"{len(REQUIRED_POWERBI_EXPORTS)} exports present"
+            if not missing_exports
+            else f"missing {len(missing_exports)} export(s)",
             str(exports_dir),
         )
     )

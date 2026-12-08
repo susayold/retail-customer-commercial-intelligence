@@ -82,6 +82,13 @@ def _seed_semantic_gate(qa_root: Path, raw: float, warehouse: float, export: flo
     _write_csv(qa_root / "qa_layer_reconciliation.csv", ["audit_name", "status"], [{"audit_name": "synthetic", "status": "pass"}])
     _write_csv(qa_root / "qa_transaction_anomalies.csv", ["audit_name", "violating_rows"], [{"audit_name": "quantity_outlier", "violating_rows": 0}])
     _write_csv(
+        qa_root / "qa_source_contract_audit.csv",
+        ["source_name", "check_name", "violating_rows", "severity", "status", "rule"],
+        [{"source_name": "transaction_data", "check_name": "required_household_key",
+          "violating_rows": 0, "severity": "block", "status": "PASS",
+          "rule": "household_key must be non-null"}],
+    )
+    _write_csv(
         qa_root / "qa_brand_domain.csv",
         ["brand_type", "product_count", "transaction_rows", "panel_net_spend", "is_expected_domain", "status"],
         [

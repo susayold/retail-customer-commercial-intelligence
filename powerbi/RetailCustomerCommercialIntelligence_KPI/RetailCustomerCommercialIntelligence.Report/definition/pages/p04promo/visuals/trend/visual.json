@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "trend",
+  "position": {
+    "x": 870,
+    "y": 320,
+    "z": 10,
+    "width": 490,
+    "height": 250,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Week"
+                    }
+                  },
+                  "Property": "month_label"
+                }
+              },
+              "queryRef": "Dim_Week.month_label",
+              "nativeQueryRef": "month_label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart_Promotion_Category_Week"
+                    }
+                  },
+                  "Property": "Promo Product-Store-Weeks"
+                }
+              },
+              "queryRef": "Mart_Promotion_Category_Week.Promo Product-Store-Weeks",
+              "nativeQueryRef": "Promo Product-Store-Weeks",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+                { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Mart_Promotion_Category_Week" } }, "Property": "promo_state_group" } }, "queryRef": "Mart_Promotion_Category_Week.promo_state_group", "nativeQueryRef": "promo_state_group", "active": true }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'Promotion-State Activity Over Time'" } } } } }],
+      "visualHeader": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}
+

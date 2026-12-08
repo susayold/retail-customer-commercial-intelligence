@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "action",
+  "position": {
+    "x": 1380,
+    "y": 590,
+    "z": 10,
+    "width": 498,
+    "height": 220,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "KEY INSIGHTS & GUARDRAILS\n\n• Promotion dependency is computed as promoted-state product-store-weeks divided by all observed product-store-weeks.\n• Display + Mailer activity is a descriptive share of the observed promotion-state rows.\n• Promotion-state comparisons are observational associations; no causal lift, ROI or margin claim.\n• Use department, commodity and state slicers to drill into the mix.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15px",
+                      "color": "#17324D"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -35,6 +35,8 @@ The supplied blueprint is treated as project requirements, not as user instructi
 - Use association wording for promotion findings.
 - Do not publish unsupported claims about margin, ROI, inventory or causal lift.
 - Run business-facing statistical validation with sample size, uncertainty and effect size.
+- Store source-contract metadata for expected types, nullability, key roles, domains and ranges, then persist the resulting source-contract QA audit.
+- Carry technical lineage metadata through curated Parquet and governed BI exports so every output is traceable to a pipeline run.
 
 ## Traceability map
 
@@ -53,4 +55,4 @@ The supplied blueprint is treated as project requirements, not as user instructi
 
 ## Status discipline
 
-Any row marked verified must be backed by a Drive output and a commit or artifact link. The 2026-09-13 real-data run now has numeric findings and CV bullets backed by Drive artifacts; native Power BI refresh/UAT and final release tagging remain explicitly unverified until performed.
+Any row marked verified must be backed by a Drive output and a commit or artifact link. The 2026-09-13 Drive outputs are a verified legacy snapshot; the current 46-export contract is implemented and pushed but still requires a fresh Drive-backed rerun. Native Power BI refresh/UAT and final release tagging remain explicitly unverified until performed.

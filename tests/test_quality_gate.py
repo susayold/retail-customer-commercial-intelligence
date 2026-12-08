@@ -46,6 +46,11 @@ def seed_quality_outputs(qa_root: Path, grain_violation: int = 0) -> None:
             {"brand_type": "NATIONAL", "product_count": 1, "transaction_rows": 1, "panel_net_spend": 10, "is_expected_domain": "true", "status": "pass"},
         ],
     )
+    write_csv(
+        qa_root / "qa_source_contract_audit.csv",
+        ["source_name", "check_name", "violating_rows", "severity", "status", "rule"],
+        [{"source_name": "transaction_data", "check_name": "required_household_key", "violating_rows": 0, "severity": "block", "status": "PASS", "rule": "household_key must be non-null"}],
+    )
 
 
 def test_quality_gate_blocks_grain_failures_but_keeps_review_warnings(tmp_path):
@@ -83,6 +88,7 @@ def test_quality_gate_rejects_empty_quality_outputs(tmp_path):
         ["brand_type", "product_count", "transaction_rows", "panel_net_spend", "is_expected_domain", "status"],
         [],
     )
+    write_csv(qa_root / "qa_source_contract_audit.csv", ["source_name", "check_name", "violating_rows", "severity", "status", "rule"], [])
 
     result = evaluate_quality_gate(qa_root)
 

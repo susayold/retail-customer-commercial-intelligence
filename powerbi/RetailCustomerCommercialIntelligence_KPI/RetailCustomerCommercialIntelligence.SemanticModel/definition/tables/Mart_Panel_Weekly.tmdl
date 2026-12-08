@@ -1,0 +1,77 @@
+table Mart_Panel_Weekly
+	lineageTag: 29bc4a5f-b4c7-4f40-8adb-3bd9ecad192e
+
+	column week_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: week_number
+
+	column panel_net_spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: panel_net_spend
+
+	column panel_gross_spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: panel_gross_spend
+
+	column baskets
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: baskets
+
+	column active_households
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: active_households
+
+	column spend_per_basket
+		dataType: double
+		summarizeBy: none
+		sourceColumn: spend_per_basket
+
+	column trips_per_household
+		dataType: double
+		summarizeBy: none
+		sourceColumn: trips_per_household
+
+	column spend_per_household
+		dataType: double
+		summarizeBy: none
+		sourceColumn: spend_per_household
+
+	column discount_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: discount_value
+
+	column discount_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: discount_rate
+
+	column coupon_basket_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: coupon_basket_rate
+
+	column private_label_spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: private_label_spend
+
+	column private_label_share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: private_label_share
+
+	partition Mart_Panel_Weekly = m
+		mode: import
+		source =
+			let
+				Source = Parquet.Document(Binary.Buffer(File.Contents("D:\data\Codex\_retail_da_stage_20260922\run\05_powerbi_exports\Mart_Panel_Weekly.parquet")))
+			in
+				Source
+
+	annotation PBI_ResultType = Table
