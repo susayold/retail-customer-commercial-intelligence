@@ -92,6 +92,8 @@ def main() -> None:
             ("powerbi_exports", [sys.executable, "-m", "src.export_powerbi", "--artifact-root", str(artifact_root), "--sql-dir", str(sql_dir), "--format", "parquet", "--run-id", pipeline_run_id, "--drive-root", str(drive_root)]),
             ("real_evidence", [sys.executable, "-m", "src.build_real_evidence", "--artifact-root", str(artifact_root), "--pipeline-run-id", pipeline_run_id, "--drive-root", str(drive_root)]),
             ("metric_totals", [sys.executable, "-m", "src.build_metric_totals", "--artifact-root", str(artifact_root), "--pipeline-run-id", pipeline_run_id, "--drive-root", str(drive_root)]),
+            ("semantic_qa", [sys.executable, "-m", "src.semantic_qa", "--data-root", str(data_root), "--artifact-root", str(artifact_root), "--thresholds", str(thresholds), "--pipeline-run-id", pipeline_run_id, "--drive-root", str(drive_root)]),
+            ("semantic_quality_gate", [sys.executable, "-m", "src.enforce_quality_gate", "--artifact-root", str(artifact_root), "--drive-root", str(drive_root), "--require-semantic"]),
             ("reconcile", [sys.executable, "-m", "src.reconcile", "--sql", str(qa_root / "sql_metric_totals.csv"), "--bi", str(qa_root / "powerbi_metric_totals.csv"), "--output", str(qa_root / "powerbi_reconciliation.csv"), "--drive-root", str(drive_root)]),
             ("uat_contract", [sys.executable, "-m", "src.build_uat_evidence", "--artifact-root", str(artifact_root), "--pipeline-run-id", pipeline_run_id, "--drive-root", str(drive_root)]),
         ]

@@ -26,6 +26,7 @@ QA_TABLES = (
     "qa_transaction_anomalies",
     "qa_source_contract_audit",
     "qa_layer_reconciliation",
+    "qa_brand_domain",
 )
 
 ANALYSIS_QA_EXPORTS = {
